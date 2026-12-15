@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Deep obsidian to midnight sky gradient -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#090E16"/>
+      <stop offset="48%" stop-color="#132334"/>
+      <stop offset="100%" stop-color="#182D42"/>
+    </linearGradient>
+
+    <!-- Diagonal upper-right atmospheric light shaft -->
+    <radialGradient id="skyGlow" cx="76%" cy="22%" r="58%">
+      <stop offset="0%" stop-color="#7B96AC" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#3B5670" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#090E16" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft horizon mist -->
+    <linearGradient id="horizonHaze" x1="0%" y1="45%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#617B91" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#617B91" stop-opacity="0.24"/>
+      <stop offset="78%" stop-color="#263D54" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#090E16" stop-opacity="0.92"/>
+    </linearGradient>
+
+    <!-- Upper swept aircraft wing surface -->
+    <linearGradient id="wingTop" x1="15%" y1="15%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#C2D0DC"/>
+      <stop offset="32%" stop-color="#8FA4B7"/>
+      <stop offset="68%" stop-color="#587086"/>
+      <stop offset="100%" stop-color="#2D4359"/>
+    </linearGradient>
+
+    <!-- Winglet face -->
+    <linearGradient id="wingletGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4DFE8"/>
+      <stop offset="100%" stop-color="#7F95A9"/>
+    </linearGradient>
+
+    <!-- Wing underside shadow -->
+    <linearGradient id="wingShadow" x1="20%" y1="20%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#182B3E"/>
+      <stop offset="100%" stop-color="#0A121C"/>
+    </linearGradient>
+
+    <!-- Leading-edge specular rim -->
+    <linearGradient id="leadingEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4F6FA" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#AEBFCB" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#617B91" stop-opacity="0.10"/>
+    </linearGradient>
+
+    <filter id="cloudBlurLg" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <filter id="cloudBlurMd" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <!-- Sky backdrop -->
+  <rect width="1600" height="900" fill="url(#skyGrad)"/>
+  <rect width="1600" height="900" fill="url(#skyGlow)"/>
+
+  <!-- Atmospheric cloud strata -->
+  <g filter="url(#cloudBlurLg)">
+    <ellipse cx="260" cy="640" rx="460" ry="110" fill="#617B91" opacity="0.28"/>
+    <ellipse cx="780" cy="590" rx="520" ry="95" fill="#7D96AB" opacity="0.22"/>
+    <ellipse cx="1320" cy="620" rx="440" ry="120" fill="#466079" opacity="0.26"/>
+    <ellipse cx="520" cy="760" rx="600" ry="130" fill="#182D42" opacity="0.55"/>
+    <ellipse cx="1180" cy="780" rx="560" ry="140" fill="#0D1824" opacity="0.70"/>
+  </g>
+
+  <g filter="url(#cloudBlurMd)">
+    <ellipse cx="180" cy="545" rx="310" ry="48" fill="#AEBFCB" opacity="0.16"/>
+    <ellipse cx="640" cy="520" rx="340" ry="42" fill="#9BB1C4" opacity="0.14"/>
+    <ellipse cx="1090" cy="540" rx="300" ry="44" fill="#7B93A8" opacity="0.12"/>
+  </g>
+
+  <!-- Soft horizon band -->
+  <rect width="1600" height="900" fill="url(#horizonHaze)"/>
+
+  <!-- Minimalist swept aircraft wing extending diagonally from lower-right to upper-left -->
+  <g>
+    <!-- Soft shadow cast beneath wing into clouds -->
+    <polygon points="338,242 1600,665 1600,875 1290,900 580,418" fill="#090E16" opacity="0.38" filter="url(#cloudBlurMd)"/>
+
+    <!-- Lower wing underside edge -->
+    <polygon points="318,225 588,376 1600,725 1600,835 1280,872 572,386 306,232" fill="url(#wingShadow)"/>
+
+    <!-- Main upper swept wing surface -->
+    <polygon points="306,226 358,210 1600,592 1600,762 580,378" fill="url(#wingTop)"/>
+
+    <!-- Subtle flap / control-surface seam line -->
+    <line x1="588" y1="364" x2="1600" y2="736" stroke="#182D42" stroke-width="2.2" stroke-opacity="0.65"/>
+    <line x1="600" y1="352" x2="1600" y2="704" stroke="#CBD8E3" stroke-width="1" stroke-opacity="0.22"/>
+
+    <!-- Clean aerodynamic winglet -->
+    <polygon points="306,226 296,154 328,150 358,210" fill="url(#wingletGrad)"/>
+
+    <!-- Crisp leading-edge specular highlight -->
+    <polyline points="297,154 306,226 580,378 1600,762" fill="none" stroke="url(#leadingEdge)" stroke-width="1.8"/>
+    <line x1="358" y1="210" x2="1600" y2="592" stroke="#D8E3EC" stroke-opacity="0.28" stroke-width="1.2"/>
+  </g>
+</svg>

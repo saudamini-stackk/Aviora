@@ -1,0 +1,65 @@
+{
+  "dataset": {
+    "filename": "passenger_survey.csv",
+    "synthetic": true,
+    "random_state": 42,
+    "total_rows": 1000,
+    "num_features": 6,
+    "train_rows": 800,
+    "test_rows": 200,
+    "split_ratio": "80:20 stratified",
+    "satisfied_count": 531,
+    "dissatisfied_count": 469
+  },
+  "evaluated_class": "Dissatisfied (0)",
+  "class_labels": [
+    "Dissatisfied (0)",
+    "Satisfied (1)"
+  ],
+  "models": {
+    "bagging": {
+      "model_name": "Bagging Classifier",
+      "test_accuracy": 0.83,
+      "training_time_sec": 0.1452,
+      "evaluated_class": "Dissatisfied (0)",
+      "precision_dissatisfied": 0.7941,
+      "recall_dissatisfied": 0.8617,
+      "f1_dissatisfied": 0.8265,
+      "confusion_matrix": [
+        [
+          81,
+          13
+        ],
+        [
+          21,
+          85
+        ]
+      ]
+    },
+    "stacking": {
+      "model_name": "Stacking Classifier",
+      "test_accuracy": 0.84,
+      "training_time_sec": 0.7459,
+      "evaluated_class": "Dissatisfied (0)",
+      "precision_dissatisfied": 0.8229,
+      "recall_dissatisfied": 0.8404,
+      "f1_dissatisfied": 0.8316,
+      "confusion_matrix": [
+        [
+          79,
+          15
+        ],
+        [
+          17,
+          89
+        ]
+      ]
+    }
+  },
+  "stacking_meta_coefficients": {
+    "dt": 0.4951,
+    "rf": 2.6061,
+    "knn": 2.6158
+  },
+  "interpretation_summary": "Stacking achieved a marginal (+1.00 pp) accuracy improvement over Bagging on this test split, while Bagging trained faster and achieved higher dissatisfied-passenger recall. The choice depends on whether the airline prioritises recall and training speed or marginal accuracy gains."
+}
